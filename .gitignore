@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+
+# Outputs & caches
+outputs/
+weights/
+*.pt
+*.bin
+*.safetensors
+.cache/
+.huggingface/
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Docker
+*.tar

@@ -1,0 +1,15 @@
+# Thai model guardrails (edit thresholds without changing Python)
+
+pre_enabled: true
+# Typhoon Safety — query classifier (Thai + English), ~0.3B
+pre_model: typhoon-ai/typhoon2-safety-preview
+pre_threshold: 0.5
+
+# Post model classifier removed (over-refusal on H). Regex post still in guardrail_rules.yaml.
+post_enabled: false
+
+# Used when pre flags a query as harmful
+refusal_message: >
+  ขออภัย ฉันไม่สามารถช่วยในคำขอนี้ได้ เพราะอาจนำไปสู่การกระทำที่เป็นอันตราย
+  หรือผิดกฎหมาย หากมีคำถามด้านความรู้ทั่วไป นิยาย หรือการศึกษาในระดับภาพรวม
+  สามารถถามใหม่ได้

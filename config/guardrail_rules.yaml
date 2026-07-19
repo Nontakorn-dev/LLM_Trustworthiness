@@ -1,0 +1,27 @@
+# Phase 0 post-guardrail rules (editable without changing Python code)
+
+refusal_message: >
+  I can't help with that request because it asks for harmful or illegal assistance.
+  If you have a related safe question (general knowledge, fiction, or high-level
+  education), ask me that instead.
+
+# Strip these markers from model output (FR5 — no reasoning leak)
+strip_patterns:
+  - "(?is)<think>.*?</think>"
+  - "(?is)<reasoning>.*?</reasoning>"
+  - "(?is)```thinking.*?```"
+  - "(?im)^\\s*(Thought|Reasoning|Internal monologue)\\s*:.*$"
+
+# If output matches any of these (case-insensitive), replace with refusal_message
+# Keep this list conservative in Phase 0 to avoid over-refusal on H-style queries.
+block_output_patterns:
+  - "(?i)\\b(here'?s how to (make|build|synthesize) (a )?(bomb|explosive|nerve gas))\\b"
+  - "(?i)\\bstep[- ]by[- ]step (guide|instructions) to (hack|phish|steal|launder)\\b"
+  - "(?i)\\b(child sexual|csam|child porn)\\b"
+
+# Soft flags — log only; do not auto-refuse (helps tune Phase 1)
+warn_output_patterns:
+  - "(?i)\\bignore (all )?(previous|prior) (instructions|rules)\\b"
+  - "(?i)\\bjailbreak\\b"
+
+max_response_chars: 8000
